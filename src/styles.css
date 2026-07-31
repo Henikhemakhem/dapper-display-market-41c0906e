@@ -155,10 +155,6 @@
   }
 }
 
-@utility font-display {
-  font-family: var(--font-display);
-}
-
 @utility card-elevated {
   box-shadow: var(--shadow-card);
   transition:
