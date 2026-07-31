@@ -4,12 +4,11 @@ import { FiSearch } from "react-icons/fi";
 import { ProductCard } from "@/components/ProductCard";
 import { categories, products, type CategorySlug } from "@/lib/products";
 
-type Search = { categorie?: CategorySlug; q?: string };
+type Search = { categorie?: CategorySlug | undefined };
 
 export const Route = createFileRoute("/produits")({
   validateSearch: (search: Record<string, unknown>): Search => ({
-    categorie: (search.categorie as CategorySlug) || undefined,
-    q: (search.q as string) || undefined,
+    categorie: (search["categorie"] as CategorySlug) || undefined,
   }),
   head: () => ({
     meta: [
